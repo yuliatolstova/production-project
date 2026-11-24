@@ -17,9 +17,11 @@ export const Sidebar = ({className}: SidebarProps)=>{
     }
 
     return (
-        <div className={classNames(cls.Sidebar, {[cls.collapsed]: collapsed}, [className])}>
-            
-            <button onClick={onToggle}>{t('toggle')}</button>
+        <div
+            data-testid={'sidebar'}
+            className={classNames(cls.Sidebar, {[cls.collapsed]: collapsed}, [className])}
+        >
+            <button data-testid={'sidebar-toggle'} onClick={onToggle}>{t('toggle')}</button>
             <div className={cls.swithers}>
                 <ThemeSwitcher />
                 <LangSwitcher />

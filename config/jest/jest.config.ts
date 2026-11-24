@@ -1,5 +1,9 @@
+import path from "node:path";
 
 const config = {
+
+    // The root directory that Jest should scan for tests and modules within
+    rootDir: '../../',
 
     // The test environment that will be used for testing
     testEnvironment: 'jsdom',
@@ -18,11 +22,18 @@ const config = {
         '/node_modules/'
     ],
 
-    // An array of directory names to be searched recursively up from the requiring module's location
-    moduleDirectories: [
-        'node_modules'
+    modulePaths: [
+        '<rootDir>/src',
     ],
 
+    moduleDirectories: [
+        'node_modules',
+        '<rootDir>/src',
+    ],
+
+    testMatch: [
+        '<rootDir>/src/**/*(*.)@(spec|test).[tj]s?(x)'
+    ],
     // An array of file extensions your modules use
     moduleFileExtensions: [
         'js',
@@ -37,16 +48,14 @@ const config = {
         'node'
     ],
 
+    moduleNameMapper: {
+        '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
+        '\\.svg$': '<rootDir>/config/jest/jestEmptyComponent.tsx',
+    },
 
-    // The root directory that Jest should scan for tests and modules within
-    rootDir: '../..',
+    setupFilesAfterEnv: ['<rootDir>/config/jest/setupTests.ts'],
 
-    // The glob patterns Jest uses to detect test files
-    testMatch: [
-        '<rootDir>src/**/*(*.)@(spec|test).[tj]s?(x)'
-    ],
 
-  
     // All imported modules in your tests should be mocked automatically
     // automock: false,
 
@@ -99,9 +108,6 @@ const config = {
 
     // The maximum amount of workers used to run your tests. Can be specified as % or a number. E.g. maxWorkers: 10% will use 10% of your CPU amount + 1 as the maximum worker number. maxWorkers: 2 will use a maximum of 2 workers.
     // maxWorkers: "50%",
-
-    // A map from regular expressions to module names or to arrays of module names that allow to stub out resources with a single module
-    // moduleNameMapper: {},
 
     // An array of regexp pattern strings, matched against all module paths before considered 'visible' to the module loader
     // modulePathIgnorePatterns: [],
@@ -196,4 +202,4 @@ const config = {
     // watchman: true,
 };
 
-export default config;
+module.exports = config;
