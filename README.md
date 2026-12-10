@@ -1,4 +1,3 @@
 # production-project
-# production-project
-# production-project
-# production-project
+
+repository to train build development environment, test, UI library.
