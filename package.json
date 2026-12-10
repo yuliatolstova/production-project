@@ -11,9 +11,11 @@
     "lint:ts:fix": "eslint \"**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}\" --fix",
     "lint:scss": "stylelint \"**/*.scss\"",
     "lint:scss:fix": "stylelint \"**/*.scss\" --fix",
-    "unit": "jest --config config/jest/jest.config.ts",
+    "teat:unit": "jest --config config/jest/jest.config.ts",
+    "teat:ui": "npx loki test --host 127.0.0.1",
+    "teat:ui:ok": "npx loki approve --host 127.0.0.1",
     "storybook": "storybook dev -p 6006 -c .storybook",
-    "build-storybook": "storybook build -c .storybook"
+    "storybook:build": "storybook build -c .storybook"
   },
   "keywords": [],
   "author": "",
