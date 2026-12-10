@@ -1,6 +1,6 @@
-import {fireEvent, screen} from "@testing-library/react";
-import {Sidebar} from "widgets/Sidebar";
-import {renderWithTranslation} from "shared/lib/test/renderWithTranslation/renderWithTranslation";
+import {fireEvent, screen} from '@testing-library/react';
+import {Sidebar} from 'widgets/Sidebar';
+import {renderWithTranslation} from 'shared/lib/test/renderWithTranslation/renderWithTranslation';
 
 describe('Sidebar', () => {
     test('should be in the document', () => {

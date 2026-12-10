@@ -4,9 +4,12 @@ module.exports = {
         browser: true,
         es6: true,
     },
-    extends: [
-        'plugin:jest/recommended',
-        'plugin:i18next/recommended',
+    parser: '@typescript-eslint/parser',
+    extends: ['plugin:jest/recommended', 'plugin:i18next/recommended', 'plugin:.storybook/recommended'],
+    plugins: [
+        'i18next',
+        'react',
+        '@typescript-eslint',
     ],
     rules: {
         'jest/no-disabled-tests': 'warn',
@@ -16,11 +19,15 @@ module.exports = {
         'jest/valid-expect': 'error',
         'i18next/no-literal-string': ['error', {
             markupOnly: true,
+            ignoreAttribute: ['to', 'data-testid']
         }],
     },
-    plugins: [
-        'i18next',
-        'react',
-        'typescript-eslint',
-    ],
+    overrides: [
+        {
+            files: ['**/*.test.ts', '**/*.test.tsx'],
+            rules: {
+                'i18next/no-literal-string': 'off',
+            },
+        }
+    ]
 };
