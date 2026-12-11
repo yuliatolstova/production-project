@@ -7,7 +7,7 @@ describe('Sidebar', () => {
         renderWithTranslation(<Sidebar/>)
         expect(screen.getByTestId('sidebar')).toBeInTheDocument()
     });
-    test('test toggle', () => {
+    test('toggle', () => {
         renderWithTranslation(<Sidebar/>)
         const toggle = screen.getByTestId('sidebar-toggle')
         expect(screen.getByTestId('sidebar')).toBeInTheDocument()
