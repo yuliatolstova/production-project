@@ -21,6 +21,7 @@ module.exports = {
             markupOnly: true,
             ignoreAttribute: ['to', 'data-testid']
         }],
+        'storybook/no-renderer-packages': 'off',
     },
     overrides: [
         {
