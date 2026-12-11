@@ -16,7 +16,7 @@
     "storybook:serve": "http-server storybook-static -p 6006 -c-1 --silent",
     "test:ui": "npx loki test --host 127.0.0.1",
     "test:ui:ok": "npx loki approve --host 127.0.0.1",
-    "test:ui:ci": "start-server-and-test storybook:serve http://127.0.0.1:6006 \"npx loki test --requireReference --host 127.0.0.1 --reactUri http://127.0.0.1:6006 --chromeConcurrency 1 --maxRetries 2\""
+    "test:ui:ci": "start-server-and-test storybook:serve http://127.0.0.1:6006 \"npx loki test --requireReference --reactPort 6006 --chromeConcurrency 1 --maxRetries 2\""
   },
   "keywords": [],
   "author": "",
@@ -109,10 +109,11 @@
     "react-router-dom": "^6.2.1"
   },
   "loki": {
-    "chromeFlags": "--headless=new --no-sandbox --disable-dev-shm-usage --hide-scrollbars --disable-gpu",
+    "chromeFlags": "--headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --disable-gpu",
+    "chromeDockerFlags": "--add-host=host.docker.internal:host-gateway",
     "fetchFailIgnore": "localhost:1234",
-    "chromeLoadTimeout": 30000,
-    "fetchStoriesTimeout": 30000,
+    "chromeLoadTimeout": 60000,
+    "fetchStoriesTimeout": 60000,
     "configurations": {
       "chrome.laptop": {
         "target": "chrome.docker",
