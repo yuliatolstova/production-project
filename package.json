@@ -12,10 +12,11 @@
     "lint:scss": "stylelint \"**/*.scss\"",
     "lint:scss:fix": "stylelint \"**/*.scss\" --fix",
     "test:unit": "jest --config config/jest/jest.config.ts",
+    "storybook:build": "storybook build -c .storybook",
+    "storybook:serve": "http-server storybook-static -p 6006 -c-1 --silent",
     "test:ui": "npx loki test --host 127.0.0.1",
     "test:ui:ok": "npx loki approve --host 127.0.0.1",
-    "test:ui:ci": "npx loki test --requireReference --host 127.0.0.1 --reactUri file:./storybook-static --chromeConcurrency 1 --maxRetries 2",
-    "storybook:build": "storybook build -c .storybook"
+    "test:ui:ci": "start-server-and-test storybook:serve http://127.0.0.1:6006 \"npx loki test --requireReference --host 127.0.0.1 --reactUri http://127.0.0.1:6006 --chromeConcurrency 1 --maxRetries 2\""
   },
   "keywords": [],
   "author": "",
@@ -68,6 +69,7 @@
     "file-loader": "^6.2.0",
     "globals": "^13.24.0",
     "html-webpack-plugin": "^5.5.0",
+    "http-server": "^14.1.1",
     "husky": "^7.0.0",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^27.5.1",
@@ -80,6 +82,7 @@
     "regenerator-runtime": "^0.13.9",
     "sass": "^1.49.9",
     "sass-loader": "^12.6.0",
+    "start-server-and-test": "^3.0.13",
     "storybook": "^8.6.19",
     "style-loader": "^3.3.1",
     "stylelint": "^14.5.3",
@@ -106,7 +109,7 @@
     "react-router-dom": "^6.2.1"
   },
   "loki": {
-    "chromeFlags": "--headless=new --no-sandbox --disable-dev-shm-usage --hide-scrollbars --disable-gpu --disable-extensions --disable-background-networking",
+    "chromeFlags": "--headless=new --no-sandbox --disable-dev-shm-usage --hide-scrollbars --disable-gpu",
     "fetchFailIgnore": "localhost:1234",
     "chromeLoadTimeout": 30000,
     "fetchStoriesTimeout": 30000,
