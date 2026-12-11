@@ -30,6 +30,13 @@ jobs:
         run: npm run test:unit
       - name: build storybook
         run: npm run storybook:build
+      - name: update reference screenshots
+        run: npx start-server-and-test storybook:serve http://127.0.0.1:6006 "npx loki update --reactPort 6006"
+            - name: upload reference screenshots
+              uses: actions/upload-artifact@v4
+              with:
+                name: loki-reference
+                path: .loki/reference
       - name: screenshot testing
         run: npm run test:ui:ci
 
