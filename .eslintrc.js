@@ -5,7 +5,7 @@ module.exports = {
         es6: true,
     },
     parser: '@typescript-eslint/parser',
-    extends: ['plugin:jest/recommended', 'plugin:i18next/recommended', 'plugin:.storybook/recommended'],
+    extends: ['plugin:jest/recommended', 'plugin:i18next/recommended', 'plugin:storybook/recommended'],
     plugins: [
         'i18next',
         'react',
