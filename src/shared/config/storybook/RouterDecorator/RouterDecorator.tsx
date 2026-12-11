@@ -1,8 +1,8 @@
 import 'app/styles/index.scss'
-import {StoryObj} from "@storybook/react";
+import {Decorator} from "@storybook/react";
 import {BrowserRouter} from "react-router-dom";
 
-export const RouterDecorator = (StoryComponent: StoryObj) => (
+export const RouterDecorator: Decorator = (StoryComponent) => (
     <BrowserRouter>
         <StoryComponent />
     </BrowserRouter>

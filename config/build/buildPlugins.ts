@@ -6,7 +6,7 @@ import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 
 export function buildPlugins({paths, isDev}: BuildOptions): webpack.WebpackPluginInstance[] {
 
-    const plugins =  [
+    const plugins: any[] =  [
         new HtmlWebpackPlugin({
             template: paths.html,
         }),
@@ -21,7 +21,6 @@ export function buildPlugins({paths, isDev}: BuildOptions): webpack.WebpackPlugi
     ]
 
     if(isDev) {
-        // plugins.push(new ReactRefreshPlugin())
         plugins.push(new HotModuleReplacementPlugin())
     }
 
