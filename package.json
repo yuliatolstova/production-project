@@ -118,7 +118,10 @@
       },
       "chrome.iphone7": {
         "target": "chrome.app",
-        "preset": "iPhone 7"
+        "width": 375,
+        "height": 667,
+        "deviceScaleFactor": 2,
+        "mobile": false
       }
     }
   }
